@@ -26,9 +26,11 @@ jobs:
 
       - name: Build APK
         run: |
-          cd source
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          cd source/HesabdarMan_AndroidStudio
+chmod +x gradlew
+./gradlew assembleDebug
+          
+          
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
