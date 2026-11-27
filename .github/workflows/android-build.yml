@@ -22,7 +22,7 @@ jobs:
 
       - name: Unzip Android project
         run: |
-          unzip -o HesabdarMan_AndroidStudio_Project.zip -d source
+          unzip -o Project.zip -d source
 
       - name: Build APK
         run: |
