@@ -1,3 +1,4 @@
+
 name: Build HesabdarMan APK
 
 on:
@@ -21,18 +22,19 @@ jobs:
           java-version: '17'
 
       - name: Unzip Android project
-        run: |
-          unzip -o Project.zip -d source
+        run: unzip -o Project.zip -d source
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Build APK
-        run: |
-          cd source/HesabdarMan_AndroidStudio
-          chmod +x gradlew
-          ./gradlew assembleDebug
-          
+        run: gradle assembleDebug
+        working-directory: source/HesabdarMan_AndroidStudio
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: HesabdarMan-APK
-          path: source/**/build/outputs/apk/debug/*.apk
+          path: source/HesabdarMan_AndroidStudio/app/build/outputs/apk/debug/*.apk
